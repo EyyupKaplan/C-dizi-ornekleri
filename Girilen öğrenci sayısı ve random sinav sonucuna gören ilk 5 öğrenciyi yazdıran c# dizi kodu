@@ -1,0 +1,37 @@
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        int ogrenciSayisi = 280;
+        int[] notlar = new int[ogrenciSayisi];
+        Random rnd = new Random();
+
+        // 280 öğrencinin notlarını 0 ile 100 arasında random olarak oluşturuyoruz.
+        for (int i = 0; i < ogrenciSayisi; i++)
+        {
+            notlar[i] = rnd.Next(0, 101);
+        }
+
+        // Basit karşılaştırma yer değiştirme yöntemi ile diziyi büyükten küçüğe sıralama
+        for (int i = 0; i < ogrenciSayisi - 1; i++)
+        {
+            for (int j = i + 1; j < ogrenciSayisi; j++)
+            {
+                if (notlar[i] < notlar[j])
+                {
+                    int temp = notlar[i];
+                    notlar[i] = notlar[j];
+                    notlar[j] = temp;
+                }
+            }
+        }
+
+        Console.WriteLine("En yüksek notu alan ilk 5 öğrencinin notları:");
+        for (int i = 0; i < 5; i++)
+        {
+            Console.WriteLine($"{i + 1}. öğrenci notu: {notlar[i]}");
+        }
+    }
+}
