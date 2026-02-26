@@ -1,0 +1,46 @@
+#region 8 ve 8 ebatlarında iki boyutlu rastgele dizi örneği
+
+
+int[,] dizi = new int[8, 8];
+Random rastgele = new Random();
+for (int i = 0; i < 8; i++)
+{
+
+    for (int j = 0; j < 8; j++)
+    { dizi[i, j] = rastgele.Next(0, 10); }
+
+}
+for (int i = 0; i < 8; i++)
+{
+
+    for (int j = 0; j < 8; j++)
+    {
+        Console.Write(dizi[i, j] + "  ");
+    }
+
+    Console.WriteLine();
+} 
+
+Console.WriteLine("***************************************");
+
+for (int i = 0; i < 8; i++)
+{
+
+    for (int j = 0; j < 8; j++)
+    if(i==j)
+        {
+            dizi[i, j] = 1;
+        }
+
+}
+for (int i = 0; i < 8; i++)
+{
+
+    for (int j = 0; j < 8; j++)
+    {
+        Console.Write(dizi[i, j] + "  ");
+    }
+
+    Console.WriteLine();
+}
+#endregion
